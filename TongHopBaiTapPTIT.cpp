@@ -220,6 +220,64 @@ int run()
 }
 } // namespace bai02_DayConCokPhanTu
 
+//TapConXauKiTu
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int n;
+string s;
+char a[20];
+int dem;
+bool dau;
+
+void xuLy() {
+    if (!dau) {
+        cout << " ";
+    }
+
+    for (int i = 1; i <= dem; i++) {
+        cout << a[i];
+    }
+
+    dau = false;
+}
+
+void quaylui(int i) {
+    for (int j = i; j < n; j++) {
+        dem++;
+        a[dem] = s[j];
+
+        xuLy();
+
+        quaylui(j + 1);
+
+        dem--;
+    }
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        cin >> s;
+
+        n = s.length();
+        dem = 0;
+        dau = true;
+
+        quaylui(0);
+
+        cout << '\n';
+    }
+
+    return 0;
+}
+
+
 // Dayconcokphantutangdan
 
 #include <iostream>
