@@ -220,6 +220,394 @@ int run()
 }
 } // namespace bai02_DayConCokPhanTu
 
+// Dayconcokphantutangdan
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int n, k;
+int a[100];
+int x[100];
+int vt[100];
+
+void xuLy() {
+    for (int i = 1; i <= k; i++) {
+        cout << a[x[i]];
+
+        if (i < k) {
+            cout << " ";
+        }
+    }
+
+    cout << '\n';
+}
+
+void quaylui(int i) {
+    int batDau;
+
+    if (i == 1) {
+        batDau = 1;
+    } else {
+        batDau = vt[i - 1] + 1;
+    }
+
+    for (int j = batDau; j <= n - k + i; j++) {
+        vt[i] = j;
+        x[i] = j;
+
+        if (i == k) {
+            xuLy();
+        } else {
+            quaylui(i + 1);
+        }
+    }
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        cin >> n >> k;
+
+        for (int i = 1; i <= n; i++) {
+            cin >> a[i];
+        }
+
+        sort(a + 1, a + n + 1);
+
+        quaylui(1);
+    }
+
+    return 0;
+}
+
+// Day Con Tong Bang K
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int n, k;
+int a[100];
+int x[100];
+
+int dem = 0;
+int tong = 0;
+bool coKetQua = false;
+
+void xuLy() {
+    if (coKetQua == true) {
+        cout << " ";
+    }
+
+    cout << "[";
+
+    for (int i = 1; i <= dem; i++) {
+        cout << x[i];
+
+        if (i < dem) {
+            cout << " ";
+        }
+    }
+
+    cout << "]";
+
+    coKetQua = true;
+}
+
+void quaylui(int i) {
+    for (int j = i; j <= n; j++) {
+        if (tong + a[j] <= k) {
+            dem++;
+            x[dem] = a[j];
+            tong = tong + a[j];
+
+            if (tong == k) {
+                xuLy();
+            } else {
+                quaylui(j + 1);
+            }
+
+            tong = tong - a[j];
+            dem--;
+        }
+    }
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        cin >> n >> k;
+
+        for (int i = 1; i <= n; i++) {
+            cin >> a[i];
+        }
+
+        sort(a + 1, a + n + 1);
+
+        dem = 0;
+        tong = 0;
+        coKetQua = false;
+
+        quaylui(1);
+
+        if (coKetQua == false) {
+            cout << -1;
+        }
+
+        cout << '\n';
+    }
+
+    return 0;
+}
+
+// DayConTangDan
+
+
+#include <iostream>
+#include <string>
+#include <set>
+using namespace std;
+
+int n;
+int a[100];
+int x[100];
+int dem = 0;
+
+set<string> ketQua;
+
+// Ham xu ly
+void xuLy() {
+    string s = "";
+
+    for (int i = 1; i <= dem; i++) {
+        s += to_string(x[i]);
+
+        if (i < dem) {
+            s += " ";
+        }
+    }
+
+    ketQua.insert(s);
+}
+
+// Ham quay lui
+void quaylui(int i) {
+    for (int j = i; j <= n; j++) {
+        if (dem == 0 || a[j] > x[dem]) {
+            dem++;
+            x[dem] = a[j];
+
+            if (dem >= 2) {
+                xuLy();
+            }
+
+            quaylui(j + 1);
+
+            dem--;
+        }
+    }
+}
+
+int main() {
+    cin >> n;
+
+    for (int i = 1; i <= n; i++) {
+        cin >> a[i];
+    }
+
+    quaylui(1);
+
+    for (string s : ketQua) {
+        cout << s << '\n';
+    }
+
+    return 0;
+}
+
+// DayConCoTongLE
+
+
+#include <iostream>
+#include <algorithm>
+#include <vector>
+#include <set>
+using namespace std;
+
+int n;
+int a[100];
+int x[100];
+
+int dem = 0;
+int tong = 0;
+
+set<vector<int>> ketQua;
+
+// Ham xu ly
+void xuLy() {
+    if (tong % 2 != 0) {
+        vector<int> s;
+
+        for (int i = 1; i <= dem; i++) {
+            s.push_back(x[i]);
+        }
+
+        ketQua.insert(s);
+    }
+}
+
+// Ham quay lui
+void quaylui(int i) {
+    for (int j = i; j <= n; j++) {
+        dem++;
+        x[dem] = a[j];
+        tong = tong + a[j];
+
+        xuLy();
+
+        quaylui(j + 1);
+
+        tong = tong - a[j];
+        dem--;
+    }
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        cin >> n;
+
+        for (int i = 1; i <= n; i++) {
+            cin >> a[i];
+        }
+
+        // Sap xep mang giam dan
+        sort(a + 1, a + n + 1, greater<int>());
+
+        dem = 0;
+        tong = 0;
+        ketQua.clear();
+
+        quaylui(1);
+
+        for (vector<int> s : ketQua) {
+            for (int i = 0; i < s.size(); i++) {
+                cout << s[i];
+
+                if (i < s.size() - 1) {
+                    cout << " ";
+                }
+            }
+
+            cout << '\n';
+        }
+    }
+
+    return 0;
+}
+
+
+//DayConCoTongNguyenTo
+
+
+#include <iostream>
+#include <algorithm>
+#include <vector>
+#include <set>
+using namespace std;
+
+int n;
+int a[100];
+int x[100];
+
+int dem = 0;
+int tong = 0;
+
+set<vector<int>> ketQua;
+
+bool nguyenTo(int n) {
+    if (n < 2) {
+        return false;
+    }
+
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void xuLy() {
+    if (nguyenTo(tong)) {
+        vector<int> s;
+
+        for (int i = 1; i <= dem; i++) {
+            s.push_back(x[i]);
+        }
+
+        ketQua.insert(s);
+    }
+}
+
+void quaylui(int i) {
+    for (int j = i; j <= n; j++) {
+        dem++;
+        x[dem] = a[j];
+        tong = tong + a[j];
+
+        xuLy();
+
+        quaylui(j + 1);
+
+        tong = tong - a[j];
+        dem--;
+    }
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        cin >> n;
+
+        for (int i = 1; i <= n; i++) {
+            cin >> a[i];
+        }
+
+        sort(a + 1, a + n + 1, greater<int>());
+
+        dem = 0;
+        tong = 0;
+        ketQua.clear();
+
+        quaylui(1);
+
+        for (vector<int> s : ketQua) {
+            for (int i = 0; i < s.size(); i++) {
+                cout << s[i];
+
+                if (i < s.size() - 1) {
+                    cout << " ";
+                }
+            }
+
+            cout << '\n';
+        }
+    }
+
+    return 0;
+}
+
 // ==================== [03] LietKeToHop.cpp ====================
 namespace bai03_LietKeToHop {
 /*
