@@ -283,6 +283,53 @@ int main() {
     return 0;
 }
 
+// LietKeXauKiTu
+
+#include <iostream>
+using namespace std;
+
+char c;
+int k;
+char a[100];
+
+// Ham xu ly
+void xuLy() {
+    for (int i = 1; i <= k; i++) {
+        cout << a[i];
+    }
+
+    cout << '\n';
+}
+
+// Ham quay lui
+void quaylui(int i) {
+    char batDau;
+
+    if (i == 1) {
+        batDau = 'A';
+    } else {
+        batDau = a[i - 1];
+    }
+
+    for (char j = batDau; j <= c; j++) {
+        a[i] = j;
+
+        if (i == k) {
+            xuLy();
+        } else {
+            quaylui(i + 1);
+        }
+    }
+}
+
+int main() {
+    cin >> c >> k;
+
+    quaylui(1);
+
+    return 0;
+}
+
 // Day Con Tong Bang K
 
 
